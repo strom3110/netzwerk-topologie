@@ -16,11 +16,12 @@ Ziel ist eine **Verdrahtungs-Übersicht**: Du siehst auf einen Blick, welches Ge
 4. [Karte zum Dashboard hinzufügen](#karte-zum-dashboard-hinzufügen)
 5. [Bearbeiten-Modus Schritt für Schritt](#bearbeiten-modus-schritt-für-schritt)
 6. [Geräte anschließen (Switch, Port, Rack)](#geräte-anschließen-switch-port-rack)
-7. [Geräte suchen (FRITZ!Box)](#geräte-suchen-fritzbox)
-8. [Kästen verschieben (platzsparend anordnen)](#kästen-verschieben-platzsparend-anordnen)
-9. [Mehrere Netze (z. B. Gastnetz)](#mehrere-netze-z-b-gastnetz)
-10. [Konfiguration (YAML-Referenz)](#konfiguration-yaml-referenz)
-11. [Häufige Fragen](#häufige-fragen)
+7. [Gruppen](#gruppen)
+8. [Geräte suchen (FRITZ!Box)](#geräte-suchen-fritzbox)
+9. [Kästen verschieben (platzsparend anordnen)](#kästen-verschieben-platzsparend-anordnen)
+10. [Mehrere Netze (z. B. Gastnetz)](#mehrere-netze-z-b-gastnetz)
+11. [Konfiguration (YAML-Referenz)](#konfiguration-yaml-referenz)
+12. [Häufige Fragen](#häufige-fragen)
 
 ---
 
@@ -35,7 +36,7 @@ Ziel ist eine **Verdrahtungs-Übersicht**: Du siehst auf einen Blick, welches Ge
 - **Online-Status** über `device_tracker`-Entitäten (grüner Punkt = online), dazu ein Zähler „x / y online“.
 - **IP-Adressen anklickbar**: Ein Klick öffnet die Weboberfläche des Geräts.
 - **Gerätesuche**: Findet alle Geräte, die die FRITZ!Box-Integration kennt, und übernimmt sie mit Name, IP und vermutetem Typ.
-- **Gruppen**: Mehrere Geräte (z. B. „WLAN-Geräte“) in einem Kasten zusammenfassen.
+- **Gruppen**: Mehrere Geräte (z. B. „WLAN-Geräte“ oder „UV Garage“) in einem Kasten mit Online-Zähler zusammenfassen, auch an einem Switch-Port oder Rack. Siehe [Gruppen](#gruppen).
 - **Frei verschiebbar**: Jeder Kasten lässt sich mit ◀ ▶ ▲ ▼ verschieben, die Linien laufen automatisch mit.
 - **Linienfarben** wählbar: für die Hauptlinien, je Gruppe und je Gerät.
 - **Mehrere Ansichten**: zum Beispiel Heimnetz und Gastnetz als eigene Dashboard-Reiter, jeweils mit eigenem IP-Bereich.
@@ -131,7 +132,7 @@ Der Bildschirm hat diese Bereiche:
 | **IP-Bereich dieser Ansicht** | Welches Netz diese Karte zeigt, z. B. `192.168.188`. „Automatisch ermitteln“ schlägt die Bereiche vor, die in deinen Geräten vorkommen. |
 | **Oben: Router und Switches** | Der Router mit seinen Port-Leisten LAN, FON und USB. Darunter hat jeder Switch einen eigenen Rahmen mit seinen Ports. Unter-Switches stehen eingerückt im Rahmen ihres Eltern-Switches. |
 | **Einzelne Geräte** | Liste aller Geräte mit Anschluss. Über die Knöpfe rechts verschiebst ◀ ▶ ▲ ▼, bearbeitest ✏️ oder löschst 🗑 du sie. |
-| **Gruppen** | Kästen mit mehreren Geräten, z. B. alle Handys. Lassen sich anlegen, sortieren und an einen Port hängen. |
+| **Gruppen** | Kästen mit mehreren Geräten, z. B. alle Handys. Siehe [Gruppen](#gruppen). |
 | **Geräte suchen** | Holt Geräte aus der FRITZ!Box-Integration, siehe unten. |
 | **Speichern / Abbrechen** | Erst „Speichern“ schreibt alles ins Dashboard. |
 
@@ -171,6 +172,121 @@ Der Geräte-Dialog:
 | **Zusätzlich mit Linie verbinden zu** | Optional: weitere Linien zu Gruppen. |
 
 In der Ansicht steht der Anschluss dann z. B. als **„Port 1 · über Rack 1 Port 12“** am Gerät.
+
+---
+
+## Gruppen
+
+Eine **Gruppe** fasst mehrere Geräte in **einem Kasten** zusammen. Das passt immer dann, wenn dich die einzelnen Ports nicht interessieren, sondern nur, *dass* die Geräte da sind und ob sie online sind. Typische Beispiele:
+
+- **WLAN-Geräte**: Handys, Tablets und Laptops, die über einen Access Point oder Repeater kommen.
+- **Unterverteilung / Raum**: alles in der Garage, im Gartenhaus oder im Büro, auch hinter einem kleinen, nicht verwalteten Switch.
+- **Gerätefamilien**: alle Kameras, alle Smart-Home-Gateways, alle Fernseher.
+
+![Gruppen in der Ansicht](images/gruppen-ansicht.png)
+
+### Einzelnes Gerät oder Gruppe?
+
+| | Einzelnes Gerät | Gruppe |
+|---|---|---|
+| Eigener Kasten | nur Switches | ja, immer |
+| Eigener Switch-Port je Gerät | ja | nein, die Gruppe als Ganzes hängt an **einem** Port |
+| Mehrere Geräte in einem Kasten | nein | ja, beliebig viele |
+| Online-Zähler (z. B. „2/3“) | beim Switch-Kasten | ja, im Kopf der Gruppe |
+| Mit ◀ ▶ ▲ ▼ verschiebbar | ja | nein, Gruppen stehen im Raster unten |
+| Geräte ohne IP oder Entität | ja | ja („Eigenes Gerät“) |
+
+Faustregel: Wenn du wissen willst, **an welchem Port** ein Gerät steckt, lege es als einzelnes Gerät an. Sonst reicht eine Gruppe.
+
+### So sieht eine Gruppe aus
+
+- **Kopf** mit Symbol, Name und Online-Zähler, zum Beispiel „2/3“ (2 von 3 Geräten online).
+- Darunter der **Anschluss**, zum Beispiel „Switch Keller · Port 5“ oder „Switch Büro · Port 5 · über Rack 1 Port 30“, und die **Beschreibung**.
+- Optional ein **eigener Switch** als Kasten in der Gruppe, z. B. „Switch Garage · 5 Port“. So zeigst du einen kleinen Switch, ohne ihn einzeln mit Ports zu pflegen.
+- Die **Geräte** mit grünem (online) oder grauem (offline) Punkt, Name und IP. Ein Klick auf die IP öffnet die Weboberfläche des Geräts, ⓘ öffnet die Home-Assistant-Details der Entität.
+- Die farbige **Linie** führt vom Switch oder Router zur Oberkante der Gruppe.
+
+### Gruppe anlegen
+
+1. Bearbeiten-Modus öffnen (Stift oben rechts).
+2. Ganz unten auf **„+ Gruppe hinzufügen“** tippen.
+3. Den Dialog ausfüllen:
+
+![Gruppen-Dialog](images/gruppe-dialog.png)
+
+| Feld | Bedeutung |
+|---|---|
+| **Name** | z. B. „WLAN-Geräte“ oder „UV Garage“. Muss eindeutig sein, weil Linien von einzelnen Geräten den Namen verwenden. |
+| **Icon** | beliebiges `mdi:`-Symbol, z. B. `mdi:wifi`, `mdi:garage`, `mdi:cctv`, `mdi:home-automation`. Symbole findest du auf [pictogrammers.com](https://pictogrammers.com/library/mdi/). |
+| **Farbe** | Farbe des Kastens: linker Rand im Editor, Kopfzeile in der Ansicht. |
+| **Linienfarbe** | Farbe der Verbindungslinie zum Switch oder Router. |
+| **Beschreibung** | Freitext unter dem Namen, z. B. „über Access Point EG“ oder „Unterverteilung“. |
+| **Eigener Switch** / **Switch-Info** | optional: Name und Info eines Switches, der *in* der Gruppe steht, z. B. „Switch Garage“, „5 Port“. |
+| **Angeschlossen an** / **Port** | wo die Gruppe hängt: ein Switch, die FRITZ!Box (LAN/FON/USB) oder der Bus, dazu die Port-Nummer. Der Port leuchtet dann in der Port-Leiste in der Linienfarbe. |
+| **Über Rack / Patchfeld** / **Rack-Port** | optional, wie bei einzelnen Geräten. |
+
+4. Mit **OK** bestätigen. Die Gruppe erscheint im Bereich „Gruppen“ und in der Ansicht.
+
+### Geräte in eine Gruppe aufnehmen
+
+Es gibt drei Wege:
+
+1. **„+ Gerät hinzufügen“** in der Gruppe. Im Dialog wählst du:
+   - **Gerät aus Home Assistant**: eine `device_tracker`-Entität suchen (Tippen filtert). Bereits eingetragene Geräte sind mit „(schon eingetragen)“ markiert. Der **Anzeigename** ist optional, leer lässt den Namen aus Home Assistant stehen. Online-Status und IP kommen automatisch.
+   - **Eigenes Gerät ohne IP**: für Dinge ohne Entität, zum Beispiel einen nicht verwalteten Switch, ein Patchfeld oder einen Torantrieb. Name, Icon, Info und optional eine IP. Diese Geräte zählen nicht beim Online-Zähler mit.
+   - Unter **Gruppe** kannst du das Gerät auch gleich in eine andere Gruppe stecken.
+2. **Geräte suchen**: Bei jedem gefundenen Gerät wählst du die Zielgruppe aus der Liste und tippst auf **Hinzufügen**.
+3. **YAML**, siehe die Referenz unten.
+
+![Gruppen im Bearbeiten-Modus](images/gruppen-bearbeiten.png)
+
+### Gruppen pflegen
+
+- **↑ / ↓** im Kopf der Gruppe ändern die Reihenfolge. So ordnest du die Kästen in der Ansicht von links nach rechts.
+- **✏️** am Kopf bearbeitet die Gruppe, **✏️** an einem Gerät öffnet den Geräte-Dialog. Dort kannst du das Gerät auch in eine andere Gruppe verschieben.
+- **🗑** löscht die Gruppe oder ein Gerät aus der Gruppe. Das Gerät selbst bleibt in Home Assistant unverändert.
+- Benennst du eine Gruppe um, werden Linien von einzelnen Geräten zu ihr automatisch mit umbenannt.
+- Erst **Speichern** oben rechts schreibt die Änderungen ins Dashboard.
+
+### Zusätzliche Linien von einzelnen Geräten zu Gruppen
+
+Im Dialog eines einzelnen Geräts gibt es unten **„Zusätzlich mit Linie verbinden zu“**. Dort hakst du Gruppen an. Das Gerät bekommt dann eine zusätzliche Linie zu diesen Gruppen, zum Beispiel vom Access Point zur Gruppe „WLAN-Geräte“, um zu zeigen, dass die Handys darüber ins Netz gehen.
+
+### Beispiel in YAML
+
+```yaml
+groups:
+  - name: WLAN-Geräte
+    icon: mdi:wifi
+    color: "#3f51b5"
+    line: "#ab47bc"
+    subnet: über Access Point EG
+    parent: "n:Switch Keller"
+    port: 5
+    devices:
+      - entity: device_tracker.handy_anna
+        name: Handy Anna
+      - entity: device_tracker.tablet
+  - name: UV Garage
+    icon: mdi:garage
+    color: "#ff9800"
+    line: "#ff9800"
+    subnet: Unterverteilung
+    via:
+      name: Switch Garage
+      sub: 5 Port
+    parent: "n:Switch Büro"
+    port: 5
+    rack: Rack 1
+    rport: 30
+    devices:
+      - entity: device_tracker.kamera_einfahrt
+        name: Kamera Einfahrt
+      - manual: true
+        name: Torantrieb
+        icon: mdi:garage-variant
+        ip: 192.168.188.61
+```
 
 ---
 
@@ -260,7 +376,8 @@ Normalerweise musst du hier nichts von Hand ändern, weil der Bearbeiten-Modus a
 |---|---|
 | `name`, `icon`, `color` | Kasten-Titel, Symbol und Farbe |
 | `line` | Farbe der Verbindungslinie |
-| `subnet` | Infotext, z. B. „WLAN 5 GHz“ |
+| `subnet` | Beschreibung unter dem Namen, z. B. „WLAN 5 GHz“ |
+| `via` | optional: Switch in der Gruppe, `{name: "Switch Garage", sub: "5 Port"}` |
 | `parent`, `port`, `rack`, `rport` | wie bei `nodes` |
 | `devices` | Liste: `{entity: device_tracker.x, name: "…"}` oder ein Gerät ohne Entität: `{manual: true, name: "…", icon: "mdi:…", ip: "…"}` |
 
