@@ -19,9 +19,11 @@ Ziel ist eine **Verdrahtungs-Übersicht**: Du siehst auf einen Blick, welches Ge
 7. [Gruppen](#gruppen)
 8. [Geräte suchen (FRITZ!Box)](#geräte-suchen-fritzbox)
 9. [Kästen verschieben (platzsparend anordnen)](#kästen-verschieben-platzsparend-anordnen)
-10. [Mehrere Netze (z. B. Gastnetz)](#mehrere-netze-z-b-gastnetz)
-11. [Konfiguration (YAML-Referenz)](#konfiguration-yaml-referenz)
-12. [Häufige Fragen](#häufige-fragen)
+10. [Handy und Tablet](#handy-und-tablet)
+11. [Mehrere Netze (z. B. Gastnetz)](#mehrere-netze-z-b-gastnetz)
+12. [Konfiguration (YAML-Referenz)](#konfiguration-yaml-referenz)
+13. [Häufige Fragen](#häufige-fragen)
+14. [Versionen](#versionen)
 
 ---
 
@@ -38,6 +40,7 @@ Ziel ist eine **Verdrahtungs-Übersicht**: Du siehst auf einen Blick, welches Ge
 - **Gerätesuche**: Findet alle Geräte, die die FRITZ!Box-Integration kennt, und übernimmt sie mit Name, IP und vermutetem Typ.
 - **Gruppen**: Mehrere Geräte (z. B. „WLAN-Geräte“ oder „UV Garage“) in einem Kasten mit Online-Zähler zusammenfassen, auch an einem Switch-Port oder Rack. Siehe [Gruppen](#gruppen).
 - **Frei verschiebbar**: Jeder Kasten lässt sich mit ◀ ▶ ▲ ▼ verschieben, die Linien laufen automatisch mit.
+- **Passt sich dem Display an**: Auf dem Handy stehen alle Kästen untereinander, siehe [Handy und Tablet](#handy-und-tablet).
 - **Linienfarben** wählbar: für die Hauptlinien, je Gruppe und je Gerät.
 - **Mehrere Ansichten**: zum Beispiel Heimnetz und Gastnetz als eigene Dashboard-Reiter, jeweils mit eigenem IP-Bereich.
 - **Speichern direkt im Dashboard**: Der Bearbeiten-Modus schreibt die Konfiguration selbst ins Dashboard. Er steht nur Administratoren zur Verfügung.
@@ -321,6 +324,24 @@ Die Linien passen sich automatisch an:
 
 ---
 
+## Handy und Tablet
+
+Die Karte passt sich automatisch an die Breite an, in der sie angezeigt wird:
+
+| Kartenbreite | Darstellung |
+|---|---|
+| über 900 px (PC, Tablet quer) | Baum wie angeordnet, inklusive deiner Verschiebungen mit ◀ ▶ ▲ ▼ |
+| bis 900 px (Handy quer, Tablet hochkant) | alle Kästen **untereinander**, Unter-Switches leicht eingerückt unter ihrem Switch. Verschiebungen werden ignoriert, damit nichts übereinander liegt. |
+| bis 620 px (Handy hochkant) | zusätzlich stehen **Gruppen** in einer Spalte und nutzen die volle Breite |
+
+Die Linien werden dabei neu berechnet. Linien zu weiter unten liegenden Gruppen laufen auf dem Handy am linken Rand entlang und führen seitlich in die Gruppe, statt quer durch andere Kästen.
+
+Du musst dafür nichts einstellen. Deine Anordnung für den PC bleibt gespeichert und erscheint wieder, sobald die Karte breit genug ist.
+
+<img src="images/handy.png" alt="Ansicht auf dem Handy" width="320">
+
+---
+
 ## Mehrere Netze (z. B. Gastnetz)
 
 Im Bearbeiten-Modus legt **„Neue Topologie-Ansicht“** einen weiteren Reiter im selben Dashboard an, zum Beispiel „Gastnetz“ mit dem IP-Bereich `192.168.179`. Jede Ansicht hat ihre eigene Karte mit eigenem Aufbau. Die Gerätesuche schlägt dort automatisch den passenden IP-Bereich vor.
@@ -438,3 +459,15 @@ Die Karte braucht mindestens `groups: []` in der Konfiguration.
 
 **Ein Kasten lässt sich nicht weiter schieben.**
 Am Kartenrand ist Schluss, damit nichts abgeschnitten wird. Schalte die Ansicht auf „Panel (eine Karte)“, dann hat die Karte die volle Breite.
+
+---
+
+## Versionen
+
+**1.1.0**
+- Handy- und Tablet-Ansicht: Kästen stehen bei schmaler Karte automatisch untereinander, Gruppen auf dem Handy einspaltig.
+- Linien zu Gruppen laufen auf schmalen Displays am Rand entlang statt durch andere Kästen.
+- Die Versionsnummer steht in der Browser-Konsole („NETZWERK-TOPOLOGIE 1.1.0“).
+
+**1.0.0**
+- Erste Version: Router mit LAN/FON/USB, Switches und Unter-Switches mit Port-Leisten, Rack/Patchfeld, Gruppen, Gerätesuche, Verschieben, mehrere Ansichten, Bearbeiten-Modus.

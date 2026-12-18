@@ -1,3 +1,6 @@
+// Netzwerk-Topologie-Karte für Home Assistant – Version 1.1.0
+// https://github.com/strom3110/netzwerk-topologie
+const NTC_VERSION = "1.1.0";
 class NetTopologyCard extends HTMLElement {
   setConfig(c) {
     if (!c.groups) throw new Error("groups fehlt");
@@ -551,6 +554,11 @@ class NetTopologyCard extends HTMLElement {
           out += `<path d="M${x0} ${ry}H${xm}V${yo}H${ec}V${et}" stroke="${lc}" style="opacity:.85"/>`; }
         return;
       }
+      if (cr.width <= 900 && er.top > pr.bottom + 30) {
+        const gx = Math.max(3, Math.min(pr.left, er.left) - cr.left - 6 - (k % 3) * 3), yt = et + 18 + (k % 3) * 3;
+        out += `<path d="M${pr.left - cr.left} ${pb - 16}H${gx}V${yt}H${gl}" stroke="${lc}" style="opacity:.85"/>`;
+        return;
+      }
       if (er.top > pr.bottom + 4) { const yh = et - 12; out += `<path d="M${px} ${pb}V${yh}H${er.left + er.width / 2 - cr.left}V${et}" stroke="${lc}" style="opacity:.8"/>`; }
       else if (Math.abs(er.top - pr.top) < 4 && er.left > pr.right) { const y = pr.top + Math.min(pr.height, er.height) / 2 - cr.top; out += `<path d="M${pr.right - cr.left} ${y}H${gl}" stroke="${lc}"/>`; }
       else out += `<path d="M${px} ${pb}V${ym}H${xg}V${et + 18}H${gl}" stroke="${lc}"/>`;
@@ -910,6 +918,22 @@ ha-card{padding:16px;overflow:hidden;position:relative}
 .tcol{display:flex;flex-direction:column;align-items:center}
 .tkids{display:flex;gap:14px;justify-content:center;align-items:flex-start}
 .tkids>.grp,.tkids>.tcol{margin-top:22px}
+:host{container-type:inline-size}
+@container (max-width: 900px){
+  ha-card{padding:10px}
+  [style*="--sx"]{left:0!important}
+  [style*="--sy"]{margin-top:0!important;--sy:0!important}
+  .node{min-width:0;max-width:100%;box-sizing:border-box}
+  .xnode{min-width:0}
+  .trees{flex-direction:column;flex-wrap:nowrap;align-items:stretch}
+  .tcol{align-items:stretch}
+  .tkids{flex-direction:column;align-items:stretch;padding-left:22px}
+  .tkids>.grp,.tkids>.tcol{margin-top:18px}
+}
+@container (max-width: 620px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .grp{width:auto}
+}
 .empty{font-size:12px;opacity:.6;padding:4px 2px}
 .devs{display:flex;flex-direction:column;gap:6px;margin-top:8px}
 .dev{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;background:var(--secondary-background-color);cursor:pointer;border-left:3px solid transparent}
@@ -967,4 +991,5 @@ ha-card{padding:16px;overflow:hidden;position:relative}
 }
 customElements.define("net-topology-card", NetTopologyCard);
 window.customCards = window.customCards || [];
+console.info("%c NETZWERK-TOPOLOGIE %c " + NTC_VERSION + " ", "color:#fff;background:#03a9f4;font-weight:700", "color:#03a9f4;background:#fff");
 window.customCards.push({ type: "net-topology-card", name: "Netzwerk-Topologie", description: "Router, Mesh und Geräte mit IP und Status" });
